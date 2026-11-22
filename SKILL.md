@@ -2,7 +2,7 @@
 name: six-sigma
 description: 6 Sigma 项目辅助工具，按 DMAIC（Define/Measure/Analyze/Improve/Control）流程驱动项目立项到结项全周期。覆盖项目章程、SIPOC、VOC/CTQ、数据收集计划、MSA、鱼骨图、5 Why、假设检验、FMEA、试点、控制计划、A3 报告；统计计算（Cp/Cpk、t 检验、ANOVA、正态性、DOE、Pareto）由 Python 脚本完成；模板驱动对话式填充，最终产出 Markdown 项目文档。触发:6 sigma, 六西格玛, 六西格玛项目, DMAIC, 定义阶段, 测量阶段, 分析阶段, 改进阶段, 控制阶段, 鱼骨图, fishbone, FMEA, Cp Cpk, 过程能力, 项目章程, SIPOC, VOC, CTQ, 黑带, 绿带, 质量改进, 过程改进, 持续改进, 数据收集计划, MSA, DOE, A3 报告, 控制计划, 试点。
 license: MIT
-version: 1.0.0
+version: 1.1.0
 author: gateway-owner
 created: 2026-10-06
 ---
@@ -137,6 +137,11 @@ python scripts/stats.py sample-size --mode mean --delta 0.5 --sigma 1.0 --alpha 
 
 **依赖**：`numpy`, `scipy`, `pandas`（一次性 `pip install numpy scipy pandas`）
 
+## 相关 skill：产品开发流程
+
+DMAIC 解决"已有过程怎么改好"；**新产品从概念到量产**用 `product-dev-stage-gate`（G0~G5 六个阶段门 + 过门检查 CLI）。
+两者共用 FMEA / MSA / Cpk / DOE / 控制计划，但阶段划分与目标不同——质量改进走 DMAIC，产品开发走 Stage-Gate。
+
 ## 关键参考
 
 - DMAIC 五阶段详细指南：`references/dmaic-playbook.md`
@@ -160,4 +165,5 @@ python scripts/stats.py sample-size --mode mean --delta 0.5 --sigma 1.0 --alpha 
 
 ## 维护
 
+- v1.1.0 (2026-11-22): 增加与 product-dev-stage-gate（产品开发 G0~G5 阶段门）的分工说明。
 - v1.0.0 (2026-10-06): 初版。DMAIC 五阶段完整模板 + stats.py（Cp/Cpk、t 检验、ANOVA、正态性、Pareto、DOE、MSA）+ 状态机。
